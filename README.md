@@ -1,6 +1,6 @@
 # Calmo
 
-Use Instagram and YouTube in Safari on iPhone **without Reels and Shorts**, while still opening reels friends send you by DM. Free, no Mac, no developer account.
+Use Instagram and YouTube in Safari on iPhone, or in Chrome on a computer, **without Reels and Shorts**, while still opening reels friends send you by DM. Free, no Mac, no developer account.
 
 > **Status: early.** The blocking rules have automated tests, and the hiding rules were checked on YouTube's mobile site. Calmo has not yet been confirmed on an iPhone or on a logged-in Instagram account. Please [report what works or breaks](https://github.com/samvanderhagen/calmo/issues), without posting private information.
 
@@ -12,7 +12,12 @@ Use Instagram and YouTube in Safari on iPhone **without Reels and Shorts**, whil
 | **Reels sent by DM** | Moving on to the next reel | The reel you were sent |
 | **YouTube** | Shorts tab, shelves, search results, direct links | Regular videos |
 
-**It only works in Safari.** iOS does not let a script change the Instagram or YouTube apps, or other browsers.
+| Browser | Can run Calmo? |
+|---|---|
+| Safari on iPhone | Yes, with Userscripts ([steps](#block-reels-in-safari)) |
+| Chrome or Chromium on a computer | Yes, with Tampermonkey ([steps](#block-reels-in-chrome-on-a-computer)) |
+| Chrome on iPhone or Android | No, it does not support extensions |
+| Instagram and YouTube apps | No, a script cannot change other apps |
 
 ## Block Reels in Safari
 
@@ -49,11 +54,23 @@ No prompt? Save the file to your Userscripts folder with the Files app. Its name
 - Once the tests pass, delete the Instagram app. Otherwise Reels stay one tap away. You will lose DM notifications.
 - For an icon, use **Share → Add to Home Screen** in Safari. If you see **Open as Web App**, turn it off, because extensions may not run in that mode.
 
+## Block Reels in Chrome on a computer
+
+> Not yet tested with Tampermonkey or on the sites' desktop layouts. Some Reels or Shorts buttons may stay visible, but opening them should send you back.
+
+1. Install [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo). It is free, but not open source.
+2. Go to `chrome://extensions`, open Tampermonkey's **Details** and turn on **Allow User Scripts**. On older versions of Chrome, turn on **Developer mode** instead.
+3. Open **[calmo.user.js](https://raw.githubusercontent.com/samvanderhagen/calmo/main/calmo.user.js)** and click **Install**.
+4. Reload Instagram and YouTube. Go to `instagram.com/reels/` and `youtube.com/shorts`. Both should send you home.
+5. Open a reel from a DM. It should play. Moving to the next one should return you to your inbox.
+
+**Chrome on iPhone** cannot run Calmo. Use Safari for Instagram and YouTube, and log out of both in Chrome. Blocking the sites with Screen Time would block them in Safari too.
+
 ## Not working?
 
-- **Nothing is blocked:** check that Userscripts is on and allowed for the site, that Calmo is enabled in its popup, then reload.
+- **Nothing is blocked:** check that your userscript extension (Userscripts or Tampermonkey) is on and allowed for the site, that Calmo is enabled in its popup, then reload.
 - **It stopped working:** if your scripts folder is in iCloud, set it to **Keep Downloaded** in Files.
-- **Still broken:** the site probably changed. [Open an issue](https://github.com/samvanderhagen/calmo/issues) with your iOS version and the path with usernames and IDs removed, such as `/reels/ID/`.
+- **Still broken:** the site probably changed. [Open an issue](https://github.com/samvanderhagen/calmo/issues) with your browser, its version (or your iOS version) and the path with usernames and IDs removed, such as `/reels/ID/`.
 
 ## Known limits
 
@@ -63,7 +80,7 @@ No prompt? Save the file to your Userscripts folder with the Files app. Its name
 
 ## Privacy
 
-The script makes no requests of its own, collects nothing and has no dependencies. It stores only the last path and the allowed reel's ID in the tab's session storage. The Userscripts extension itself needs access to the sites you allow.
+The script makes no requests of its own, collects nothing and has no dependencies. It stores only the last path and the allowed reel's ID in the tab's session storage. The extension that runs it (Userscripts or Tampermonkey) needs access to the sites you allow.
 
 ## Optional: iPhone app
 
@@ -79,4 +96,4 @@ node test.js
 
 ## License
 
-[MIT](LICENSE). Not affiliated with or endorsed by Instagram, Meta, YouTube, Google or the Userscripts project.
+[MIT](LICENSE). Not affiliated with or endorsed by Instagram, Meta, YouTube, Google Tampermonkey or the Userscripts project.
