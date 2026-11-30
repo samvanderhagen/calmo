@@ -5,8 +5,10 @@
 // @match        https://*.instagram.com/*
 // @match        https://*.youtube.com/*
 // @run-at       document-start
+// @inject-into  content
 // @noframes
 // @grant        none
+// @license      MIT
 // ==/UserScript==
 (() => {
   'use strict';

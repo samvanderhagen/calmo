@@ -23,7 +23,7 @@ struct Site: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
-        // Never run without the blocker: a missing script is a build error.
+        // Never run without the blocker: crash at launch if the script is missing.
         let file = Bundle.main.url(forResource: "calmo.user", withExtension: "js")!
         let source = try! String(contentsOf: file, encoding: .utf8)
         config.userContentController.addUserScript(
