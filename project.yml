@@ -1,0 +1,22 @@
+name: Calmo
+options: { bundleIdPrefix: local.calmo, deploymentTarget: { iOS: "16.0" } }
+targets:
+  Calmo:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - { path: calmo.user.js, buildPhase: resources }
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Calmo
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        NSCameraUsageDescription: Take photos to post or send.
+        NSMicrophoneUsageDescription: Record voice messages.
+        NSPhotoLibraryUsageDescription: Choose photos to post or send.
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: local.calmo.app
+      SWIFT_VERSION: "5.0"
+      TARGETED_DEVICE_FAMILY: "1"
